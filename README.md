@@ -10,6 +10,7 @@ The boundaries of every province, district and subdistrict of Thailand, on DOPA 
 - The codes and names of [GeoThai/data](https://github.com/GeoThai/data) on every shape, so a map needs no join
 - Shared borders: the district and province shapes are dissolved from the subdistrict shapes, so the levels line up exactly
 - GeoJSON per level, and one TopoJSON file with all three levels (about 1.5 MB gzipped)
+- An ESRI Shapefile archive, `boundaries-shapefile.zip`, on GitHub Releases for QGIS and ArcGIS, with UTF-8 encoding (`.cpg`) and WGS 84 (`.prj`)
 - Simplified to 5% of the points. Small islands stay
 
 ## Files
@@ -24,6 +25,8 @@ The boundaries of every province, district and subdistrict of Thailand, on DOPA 
 | [`manifest.json`](./manifest.json)               | Counts, simplification, shared shapes and the source file |        |
 
 Coordinates have 4 decimal places, about 10 m.
+
+Each GitHub Release also attaches `boundaries-shapefile.zip`. It holds all three levels, plus `LICENSE`, `NOTICE` and `manifest.json`. The archive is not stored in git.
 
 A subdistrict shape has these properties:
 
@@ -63,6 +66,25 @@ Datawrapper takes a TopoJSON file of up to 2 MB as a custom base map. The files 
 | `datawrapper/subdistricts/84.topojson` | One file per province, 120 kB at most |
 
 In Datawrapper, choose a choropleth map, then click Upload map. Match your data on the `code` column. The [map page](https://geothai.fasu.dev/map/) turns a table of Thai names into that column.
+
+### Shapefile
+
+Download `boundaries-shapefile.zip` from [Releases](https://github.com/GeoThai/boundaries/releases). Unzip it, then open the `.shp` file of a level in QGIS or ArcGIS.
+
+A DBF field name holds at most 10 ASCII characters, so some GeoJSON properties get a shorter name:
+
+| GeoJSON property | DBF field   |
+| ---------------- | ----------- |
+| `code`           | `code`      |
+| `name_th`        | `name_th`   |
+| `name_en`        | `name_en`   |
+| `province_code`  | `prov_code` |
+| `district_code`  | `dist_code` |
+| `codes`          | `codes`     |
+
+In the districts layer, `province_code` becomes `prov_code`. In the subdistricts layer, `district_code` becomes `dist_code`, `province_code` becomes `prov_code`, and `codes` becomes one space-separated string of at most 27 bytes.
+
+Every layer ships a UTF-8 `.cpg` file, so Thai names open without encoding fixes in QGIS and ArcGIS. It also ships a WGS 84 `.prj` file (EPSG:4326). The 7 shared Bangkok shapes have an empty `code`, `name_th` and `name_en`, and `codes` lists all the covered codes.
 
 ## How it is built
 
