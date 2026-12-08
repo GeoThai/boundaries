@@ -1,8 +1,10 @@
 # GeoThai boundaries
 
-The boundaries of every province, district and subdistrict of Thailand, on DOPA codes.
+The boundaries of every province, district, and subdistrict of Thailand, on official DOPA codes.
 
-[👉 Releases](https://github.com/GeoThai/boundaries/releases)
+ขอบเขตแผนที่จังหวัด อำเภอ เขต ตำบล และแขวงของประเทศไทย บนรหัสกรมการปกครอง (DOPA) ในรูปแบบ GeoJSON, TopoJSON, Datawrapper TopoJSON และไฟล์ ESRI Shapefile (`.shp`) สำหรับ QGIS และ ArcGIS
+
+[👉 Downloads](https://geothai.fasu.dev/downloads/) · [👉 Map tool](https://geothai.fasu.dev/map/) · [👉 Releases](https://github.com/GeoThai/boundaries/releases)
 
 ## Features
 
@@ -49,7 +51,7 @@ Pin a release, so the shapes do not change under you:
 
 ```js
 const url =
-  "https://cdn.jsdelivr.net/gh/GeoThai/boundaries@v2026.10.23/provinces.geojson";
+  "https://cdn.jsdelivr.net/gh/GeoThai/boundaries@v2026.12.7/provinces.geojson";
 const provinces = await (await fetch(url)).json();
 ```
 
@@ -86,6 +88,16 @@ In the districts layer, `province_code` becomes `prov_code`. In the subdistricts
 
 Every layer ships a UTF-8 `.cpg` file, so Thai names open without encoding fixes in QGIS and ArcGIS. It also ships a WGS 84 `.prj` file (EPSG:4326). The 7 shared Bangkok shapes have an empty `code`, `name_th` and `name_en`, and `codes` lists all the covered codes.
 
+## Packages and Tools
+
+Use these packages and browser tools to draw maps or attach DOPA codes to your data:
+
+- [`@geothai/maps`](https://github.com/GeoThai/maps): projected SVG maps from these shapes for JavaScript, React, Vue, and Svelte (`npm install @geothai/maps`).
+- [`@geothai/core`](https://www.npmjs.com/package/@geothai/core): Thailand provinces, districts, subdistricts, postal codes, and Thai name matching (`npm install @geothai/core`, replaces deprecated `geothai`).
+- [`@geothai/address-kit`](https://geothai.fasu.dev/address-kit/): Thai address forms with cascading fields, postal-first autofill, and autocomplete (`npm install @geothai/address-kit @geothai/core`).
+- [Downloads](https://geothai.fasu.dev/downloads/): preview attributes and download GeoJSON, TopoJSON, Datawrapper TopoJSON, and `boundaries-shapefile.zip`.
+- [Map](https://geothai.fasu.dev/map/) and [Match](https://geothai.fasu.dev/match/): convert Thai area names in CSV tables into 2-, 4-, and 6-digit DOPA codes in the browser.
+
 ## How it is built
 
 A private pipeline builds these files from the OCHA COD-AB lines. The code stays private. These are the steps:
@@ -101,7 +113,7 @@ flowchart TD
   stop([Stop: no guess])
   dissolve[Dissolve districts and provinces<br/>from the same lines]
   simplify[Keep 5% of the points<br/>add codes and names]
-  release([GeoJSON per level + one TopoJSON])
+  release(["GeoJSON, TopoJSON, and Shapefile"])
 
   codab --> link
   registry --> link
@@ -119,7 +131,7 @@ flowchart TD
 
 ## Versions
 
-A version is the date of the build in Thailand, such as `v2026.10.23`. If the source lines and the codes did not change, no release ships.
+A version is the date of the build in Thailand, such as `v2026.12.7`. If the source lines and the codes did not change, no release ships.
 
 ## License
 
